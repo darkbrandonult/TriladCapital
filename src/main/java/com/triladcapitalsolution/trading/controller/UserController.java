@@ -1,5 +1,6 @@
 package com.triladcapitalsolution.trading.controller;
 
+import com.triladcapitalsolution.trading.domain.User;
 import com.triladcapitalsolution.trading.dto.UserDTO;
 import com.triladcapitalsolution.trading.service.UserService;
 import jakarta.validation.Valid;
@@ -10,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+// REST API for user management - requires a valid JWT token (see SecurityConfig); delegates all logic to UserService
 @RestController
 @RequestMapping("/api/users")
 public class UserController {
@@ -18,26 +20,26 @@ public class UserController {
     private UserService userService;
 
     @GetMapping
-    public ResponseEntity<List<UserDTO>> getAllUsers() {
-        List<UserDTO> users = userService.findAll();
+    public ResponseEntity<List<User>> getAllUsers() {
+        List<User> users = userService.findAll();
         return ResponseEntity.ok(users);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<UserDTO> getUserById(@PathVariable Integer id) {
-        UserDTO user = userService.findById(id);
+    public ResponseEntity<User> getUserById(@PathVariable Integer id) {
+        User user = userService.findById(id);
         return ResponseEntity.ok(user);
     }
 
     @PostMapping
-    public ResponseEntity<UserDTO> createUser(@Valid @RequestBody UserDTO userDTO) {
-        UserDTO savedUser = userService.save(userDTO);
+    public ResponseEntity<User> createUser(@Valid @RequestBody UserDTO userDTO) {
+        User savedUser = userService.save(userDTO);
         return ResponseEntity.status(HttpStatus.CREATED).body(savedUser);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<UserDTO> updateUser(@PathVariable Integer id, @Valid @RequestBody UserDTO userDTO) {
-        UserDTO updatedUser = userService.update(id, userDTO);
+    public ResponseEntity<User> updateUser(@PathVariable Integer id, @Valid @RequestBody UserDTO userDTO) {
+        User updatedUser = userService.update(id, userDTO);
         return ResponseEntity.ok(updatedUser);
     }
 

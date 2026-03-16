@@ -3,6 +3,7 @@ package com.triladcapitalsolution.trading.domain;
 import jakarta.persistence.*;
 import lombok.Data;
 
+// Mapped to the 'rule_name' table - stores trading rules and their SQL/JSON representations; managed by RuleNameService
 @Data
 @Entity
 @Table(name = "rule_name")

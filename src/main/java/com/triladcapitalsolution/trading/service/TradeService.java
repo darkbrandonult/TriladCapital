@@ -2,6 +2,7 @@ package com.triladcapitalsolution.trading.service;
 
 import com.triladcapitalsolution.trading.domain.Trade;
 import com.triladcapitalsolution.trading.dto.TradeDTO;
+import com.triladcapitalsolution.trading.exception.ResourceNotFoundException;
 import com.triladcapitalsolution.trading.repository.TradeRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -9,6 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
 import java.util.List;
 
+// Business logic for Trade CRUD - called by TradeController; sets tradeDate and creationDate automatically
 @Service
 @Transactional
 public class TradeService {
@@ -24,13 +26,15 @@ public class TradeService {
     }
 
     public Trade findById(Integer id) {
+        // Throws ResourceNotFoundException if not found - caught by GlobalExceptionHandler
         return tradeRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Trade not found with id: " + id));
+            .orElseThrow(() -> new ResourceNotFoundException("Trade", id));
     }
 
     public Trade save(TradeDTO dto) {
         Trade trade = new Trade();
         mapDtoToEntity(dto, trade);
+        // Both dates are set server-side; tradeDate marks when the trade was entered
         trade.setCreationDate(LocalDateTime.now());
         trade.setTradeDate(LocalDateTime.now());
         return tradeRepository.save(trade);
@@ -47,6 +51,7 @@ public class TradeService {
         tradeRepository.deleteById(id);
     }
 
+    // Reusable mapper shared by save() and update() to avoid duplicating field assignments
     private void mapDtoToEntity(TradeDTO dto, Trade entity) {
         entity.setAccount(dto.getAccount());
         entity.setType(dto.getType());

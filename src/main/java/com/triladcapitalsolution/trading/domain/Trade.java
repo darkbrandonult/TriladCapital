@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.Data;
 import java.time.LocalDateTime;
 
+// Mapped to the 'trade' table - managed by TradeRepository and TradeService
 @Data
 @Entity
 @Table(name = "trade")

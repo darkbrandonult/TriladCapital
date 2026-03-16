@@ -4,6 +4,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import lombok.Data;
 
+// Carries user data between the controller and UserService; password is validated here before being encoded in the service
 @Data
 public class UserDTO {
 

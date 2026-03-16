@@ -3,6 +3,7 @@ package com.triladcapitalsolution.trading.domain;
 import jakarta.persistence.*;
 import lombok.Data;
 
+// Mapped to the 'users' table - loaded by UserDetailsServiceImpl for Spring Security and by UserRepository for CRUD
 @Data
 @Entity
 @Table(name = "users")

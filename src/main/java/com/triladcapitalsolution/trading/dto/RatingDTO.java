@@ -5,6 +5,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import lombok.Data;
 
+// Carries credit rating data from the request body to RatingService; all three agency ratings are required
 @Data
 public class RatingDTO {
 

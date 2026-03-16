@@ -3,6 +3,7 @@ package com.triladcapitalsolution.trading.dto;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
+// Carries trade data from the request body to TradeService; tradeDate and creationDate are set automatically in the service
 @Data
 public class TradeDTO {
 

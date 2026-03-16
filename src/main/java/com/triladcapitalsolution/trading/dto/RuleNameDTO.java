@@ -3,6 +3,7 @@ package com.triladcapitalsolution.trading.dto;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
+// Carries rule configuration data from the request body to RuleNameService; all fields required so rules are never incomplete
 @Data
 public class RuleNameDTO {
 

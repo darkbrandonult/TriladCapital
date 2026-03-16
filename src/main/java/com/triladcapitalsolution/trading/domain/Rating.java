@@ -3,6 +3,7 @@ package com.triladcapitalsolution.trading.domain;
 import jakarta.persistence.*;
 import lombok.Data;
 
+// Mapped to the 'rating' table - stores Moody's, S&P, and Fitch credit ratings; managed by RatingService
 @Data
 @Entity
 @Table(name = "rating")

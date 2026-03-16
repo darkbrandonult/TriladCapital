@@ -2,12 +2,14 @@ package com.triladcapitalsolution.trading.service;
 
 import com.triladcapitalsolution.trading.domain.Rating;
 import com.triladcapitalsolution.trading.dto.RatingDTO;
+import com.triladcapitalsolution.trading.exception.ResourceNotFoundException;
 import com.triladcapitalsolution.trading.repository.RatingRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
+// Business logic for Rating CRUD - called by RatingController; maps RatingDTO fields to the Rating entity
 @Service
 @Transactional
 public class RatingService {
@@ -23,8 +25,9 @@ public class RatingService {
     }
 
     public Rating findById(Integer id) {
+        // Throws ResourceNotFoundException if not found - caught by GlobalExceptionHandler
         return ratingRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Rating not found with id: " + id));
+            .orElseThrow(() -> new ResourceNotFoundException("Rating", id));
     }
 
     public Rating save(RatingDTO dto) {

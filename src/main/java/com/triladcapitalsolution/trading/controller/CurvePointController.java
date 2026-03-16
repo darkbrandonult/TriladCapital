@@ -1,5 +1,6 @@
 package com.triladcapitalsolution.trading.controller;
 
+import com.triladcapitalsolution.trading.domain.CurvePoint;
 import com.triladcapitalsolution.trading.dto.CurvePointDTO;
 import com.triladcapitalsolution.trading.service.CurvePointService;
 import jakarta.validation.Valid;
@@ -10,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+// REST API for curve point management - requires a valid JWT token (see SecurityConfig); delegates all logic to CurvePointService
 @RestController
 @RequestMapping("/api/curvepoint")
 public class CurvePointController {
@@ -18,26 +20,26 @@ public class CurvePointController {
     private CurvePointService curvePointService;
 
     @GetMapping
-    public ResponseEntity<List<CurvePointDTO>> getAllCurvePoints() {
-        List<CurvePointDTO> curvePoints = curvePointService.findAll();
+    public ResponseEntity<List<CurvePoint>> getAllCurvePoints() {
+        List<CurvePoint> curvePoints = curvePointService.findAll();
         return ResponseEntity.ok(curvePoints);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<CurvePointDTO> getCurvePointById(@PathVariable Integer id) {
-        CurvePointDTO curvePoint = curvePointService.findById(id);
+    public ResponseEntity<CurvePoint> getCurvePointById(@PathVariable Integer id) {
+        CurvePoint curvePoint = curvePointService.findById(id);
         return ResponseEntity.ok(curvePoint);
     }
 
     @PostMapping
-    public ResponseEntity<CurvePointDTO> createCurvePoint(@Valid @RequestBody CurvePointDTO curvePointDTO) {
-        CurvePointDTO savedCurvePoint = curvePointService.save(curvePointDTO);
+    public ResponseEntity<CurvePoint> createCurvePoint(@Valid @RequestBody CurvePointDTO curvePointDTO) {
+        CurvePoint savedCurvePoint = curvePointService.save(curvePointDTO);
         return ResponseEntity.status(HttpStatus.CREATED).body(savedCurvePoint);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<CurvePointDTO> updateCurvePoint(@PathVariable Integer id, @Valid @RequestBody CurvePointDTO curvePointDTO) {
-        CurvePointDTO updatedCurvePoint = curvePointService.update(id, curvePointDTO);
+    public ResponseEntity<CurvePoint> updateCurvePoint(@PathVariable Integer id, @Valid @RequestBody CurvePointDTO curvePointDTO) {
+        CurvePoint updatedCurvePoint = curvePointService.update(id, curvePointDTO);
         return ResponseEntity.ok(updatedCurvePoint);
     }
 

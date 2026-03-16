@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.Data;
 import java.time.LocalDateTime;
 
+// Mapped to the 'bidlist' table - managed by BidListRepository and BidListService
 @Data
 @Entity
 @Table(name = "bidlist")

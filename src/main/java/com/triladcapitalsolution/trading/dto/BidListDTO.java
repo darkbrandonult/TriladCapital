@@ -4,6 +4,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
+// Carries bid data from the request body to BidListService; only required fields are validated, optionals pass through freely
 @Data
 public class BidListDTO {
 

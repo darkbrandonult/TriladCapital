@@ -3,6 +3,7 @@ package com.triladcapitalsolution.trading.dto;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
+// Carries curve point data from the request body to CurvePointService; asOfDate and creationDate are set automatically in the service
 @Data
 public class CurvePointDTO {
 

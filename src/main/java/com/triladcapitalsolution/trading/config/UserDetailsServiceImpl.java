@@ -12,6 +12,8 @@ import org.springframework.stereotype.Service;
 import java.util.Collection;
 import java.util.Collections;
 
+// Bridge between your User entity and Spring Security - called by both JwtAuthFilter and AuthenticationManager
+// AuthenticationManager uses this to verify credentials on login; JwtAuthFilter uses it to reload the user per request
 @Service
 public class UserDetailsServiceImpl implements UserDetailsService {
 

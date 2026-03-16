@@ -2,6 +2,7 @@ package com.triladcapitalsolution.trading.service;
 
 import com.triladcapitalsolution.trading.domain.CurvePoint;
 import com.triladcapitalsolution.trading.dto.CurvePointDTO;
+import com.triladcapitalsolution.trading.exception.ResourceNotFoundException;
 import com.triladcapitalsolution.trading.repository.CurvePointRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -9,6 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
 import java.util.List;
 
+// Business logic for CurvePoint CRUD - called by CurvePointController; sets asOfDate and creationDate automatically
 @Service
 @Transactional
 public class CurvePointService {
@@ -24,8 +26,9 @@ public class CurvePointService {
     }
 
     public CurvePoint findById(Integer id) {
+        // Throws ResourceNotFoundException if not found - caught by GlobalExceptionHandler
         return curvePointRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("CurvePoint not found with id: " + id));
+            .orElseThrow(() -> new ResourceNotFoundException("CurvePoint", id));
     }
 
     public CurvePoint save(CurvePointDTO dto) {

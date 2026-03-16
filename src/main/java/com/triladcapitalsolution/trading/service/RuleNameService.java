@@ -2,12 +2,14 @@ package com.triladcapitalsolution.trading.service;
 
 import com.triladcapitalsolution.trading.domain.RuleName;
 import com.triladcapitalsolution.trading.dto.RuleNameDTO;
+import com.triladcapitalsolution.trading.exception.ResourceNotFoundException;
 import com.triladcapitalsolution.trading.repository.RuleNameRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
+// Business logic for RuleName CRUD - called by RuleNameController; maps RuleNameDTO fields to the RuleName entity
 @Service
 @Transactional
 public class RuleNameService {
@@ -23,8 +25,9 @@ public class RuleNameService {
     }
 
     public RuleName findById(Integer id) {
+        // Throws ResourceNotFoundException if not found - caught by GlobalExceptionHandler
         return ruleNameRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("RuleName not found with id: " + id));
+            .orElseThrow(() -> new ResourceNotFoundException("RuleName", id));
     }
 
     public RuleName save(RuleNameDTO dto) {

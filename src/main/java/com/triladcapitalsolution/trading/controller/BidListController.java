@@ -1,5 +1,6 @@
 package com.triladcapitalsolution.trading.controller;
 
+import com.triladcapitalsolution.trading.domain.BidList;
 import com.triladcapitalsolution.trading.dto.BidListDTO;
 import com.triladcapitalsolution.trading.service.BidListService;
 import jakarta.validation.Valid;
@@ -10,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+// REST API for bid list management - requires a valid JWT token (see SecurityConfig); delegates all logic to BidListService
 @RestController
 @RequestMapping("/api/bidlist")
 public class BidListController {
@@ -18,26 +20,26 @@ public class BidListController {
     private BidListService bidListService;
 
     @GetMapping
-    public ResponseEntity<List<BidListDTO>> getAllBidLists() {
-        List<BidListDTO> bidLists = bidListService.findAll();
+    public ResponseEntity<List<BidList>> getAllBidLists() {
+        List<BidList> bidLists = bidListService.findAll();
         return ResponseEntity.ok(bidLists);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<BidListDTO> getBidListById(@PathVariable Integer id) {
-        BidListDTO bidList = bidListService.findById(id);
+    public ResponseEntity<BidList> getBidListById(@PathVariable Integer id) {
+        BidList bidList = bidListService.findById(id);
         return ResponseEntity.ok(bidList);
     }
 
     @PostMapping
-    public ResponseEntity<BidListDTO> createBidList(@Valid @RequestBody BidListDTO bidListDTO) {
-        BidListDTO savedBidList = bidListService.save(bidListDTO);
+    public ResponseEntity<BidList> createBidList(@Valid @RequestBody BidListDTO bidListDTO) {
+        BidList savedBidList = bidListService.save(bidListDTO);
         return ResponseEntity.status(HttpStatus.CREATED).body(savedBidList);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<BidListDTO> updateBidList(@PathVariable Integer id, @Valid @RequestBody BidListDTO bidListDTO) {
-        BidListDTO updatedBidList = bidListService.update(id, bidListDTO);
+    public ResponseEntity<BidList> updateBidList(@PathVariable Integer id, @Valid @RequestBody BidListDTO bidListDTO) {
+        BidList updatedBidList = bidListService.update(id, bidListDTO);
         return ResponseEntity.ok(updatedBidList);
     }
 
